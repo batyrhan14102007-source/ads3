@@ -54,25 +54,25 @@ print(sorted_list)
 
 #A3 Quick sort
 def Qsort_hoar(a):
+    if len(a) <= 1:
+        return a
+    l = []
+    r = []
+    m = []
     pivot = a[0]
-    i = 1
-    j = len(a) - 1
-    while True:
-        while i <= j and a[i] <= pivot:
-            i += 1
-        while i <= j and a[j] > pivot:
-            j -= 1
-        if i <= j:
-            a[i], a[j] = a[j], a[i]
+    for x in a:
+        if x < pivot:
+            l.append(x)
+        elif x == pivot:
+            m.append(x)
         else:
-            break
-    a[0], a[j] = a[j], a[0]
-    return j
+            r.append(x)
+    return Qsort_hoar(l) + m + Qsort_hoar(r)
 
 a = [44, 89, 38, 56, 19, 16, 51, 35, 17, 21]
 print("A3 Quick sort")
-Qsort_hoar(a)
-print(a)
+print(Qsort_hoar(a))
+
 
 #B1 Hashing (Modulo)
 
@@ -107,13 +107,13 @@ def Binary_Search(arr,target):
         mid = (low+high) // 2
         if arr[mid] == target:
             return mid
-        elif arr[mid] > target:
-            high = mid - 1
-        else:
+        elif arr[mid] < target:
             low = mid + 1
+        else:
+            high = mid - 1
     return -1
 
-dataset = [44, 89, 38, 56, 19, 16, 51, 35, 17, 21]
+dataset = [16, 17, 19, 21, 35, 38, 44, 51, 56, 89]
 target_t2 = 89
 sorted_dataset = sorted(dataset)
 print("B2 Binary Search")
